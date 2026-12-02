@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🥟 Recipe Calculator</h1>
+  <nav>
+    <button data-view="calc" class="active">Calculate</button>
+    <button data-view="recipes">Recipes</button>
+  </nav>
+</header>
+<main>
+  <!-- CALCULATOR -->
+  <section id="view-calc">
+    <div class="card no-print">
+      <div class="row">
+        <div><label for="calc-recipe">Recipe</label><select id="calc-recipe"></select></div>
+        <div><label for="calc-qty">How many do you want?</label><input id="calc-qty" type="number" min="0" step="any" inputmode="decimal"></div>
+      </div>
+      <p class="muted" id="calc-base"></p>
+    </div>
+    <div class="card">
+      <h2 id="calc-title" style="margin-top:0"></h2>
+      <table>
+        <thead><tr><th>Ingredient</th><th class="num">Need</th><th class="num">Buy</th></tr></thead>
+        <tbody id="calc-body"></tbody>
+      </table>
+      <p class="muted" id="calc-notes"></p>
+      <div class="actions no-print">
+        <button class="btn secondary" id="btn-copy">Copy shopping list</button>
+        <button class="btn secondary" onclick="window.print()">Print</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPES LIST -->
+  <section id="view-recipes" class="hidden">
+    <div class="card">
+      <div class="list-item" style="border:0;padding-top:0">
+        <h2 style="margin:0">Recipes</h2>
+        <button class="btn" id="btn-new">+ New recipe</button>
+      </div>
+      <div id="recipe-list"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Backup / move to another device</h3>
+      <p class="muted">Your recipes are saved in this browser. Export them to a file to keep a backup or to load them on another phone/computer.</p>
+      <div class="actions">
+        <button class="btn secondary" id="btn-export">Export recipes</button>
+        <label class="btn secondary" style="margin:0;color:var(--ink)">Import recipes<input type="file" id="file-import" accept=".json" class="hidden"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="view-edit" class="hidden">
+    <div class="card">
+      <h2 style="margin-top:0" id="edit-heading">New recipe</h2>
+      <div style="margin-bottom:10px"><label for="ed-name">Dish name</label><input id="ed-name" placeholder="e.g. Khachapuri"></div>
+      <div class="row" style="margin-bottom:10px">
+        <div><label for="ed-yield">This recipe makes</label><input id="ed-yield" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="ed-unit">Unit</label><input id="ed-unit" placeholder="pieces, portions, kg…"></div>
+      </div>
+      <label>Ingredients (for the amount above)</label>
+      <div class="ing-row muted" style="font-size:.75rem"><span>Name</span><span>Quantity</span><span>Unit</span><span></span></div>
+      <div id="ed-ings"></div>
+      <button class="btn secondary small" id="btn-add-ing">+ Add ingredient</button>
+      <div style="margin-top:12px"><label for="ed-notes">Notes (optional)</label><textarea id="ed-notes" rows="2"></textarea></div>
+      <div class="actions">
+        <button class="btn" id="btn-save">Save</button>
+        <button class="btn secondary" id="btn-cancel">Cancel</button>
+        <button class="btn danger" id="btn-delete">Delete</button>
+      </div>
+      <p class="muted">Units: g, kg, ml, l, pcs, tbsp, tsp… Grams/ml are shown as kg/l when large. "pcs" is rounded up in the Buy column.</p>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

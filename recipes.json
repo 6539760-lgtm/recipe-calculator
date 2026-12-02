@@ -1,0 +1,21 @@
+[
+  {
+    "id": "khachapuri-imeretian",
+    "name": "Khachapuri (Imeretian)",
+    "baseYield": 4,
+    "yieldUnit": "pieces",
+    "notes": "Sample proportions - edit them to match your own recipe.",
+    "ingredients": [
+      { "name": "Flour", "qty": 700, "unit": "g" },
+      { "name": "Matsoni / kefir", "qty": 500, "unit": "ml" },
+      { "name": "Egg (dough)", "qty": 1, "unit": "pcs" },
+      { "name": "Butter", "qty": 50, "unit": "g" },
+      { "name": "Baking soda", "qty": 5, "unit": "g" },
+      { "name": "Salt", "qty": 8, "unit": "g" },
+      { "name": "Sugar", "qty": 10, "unit": "g" },
+      { "name": "Imeretian cheese", "qty": 800, "unit": "g" },
+      { "name": "Sulguni cheese", "qty": 400, "unit": "g" },
+      { "name": "Egg (filling)", "qty": 1, "unit": "pcs" }
+    ]
+  }
+]
